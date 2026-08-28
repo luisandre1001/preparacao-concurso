@@ -93,17 +93,54 @@ export interface SimulationResult {
   }[];
 }
 
+export interface SubtopicDetail {
+  subtopicId: string;
+  title: string;
+  whatIs: string;
+  purpose: string;
+  howItWorks: string;
+  keyCharacteristics: string[];
+  practicalExamples: string[];
+  comparisonNotes?: string;
+  whatToMemorize: string[];
+}
+
+export interface SolvedExercise {
+  id: string;
+  title: string;
+  statement: string;
+  stepByStepSolution: string[];
+  finalAnswer: string;
+  pedagogicalTip: string;
+}
+
 export interface StudyMaterial {
   topicId: TopicId;
   title: string;
-  overview: string;
+  overview?: string;
+  introduction: string;
+  learningObjectives: string[];
+  subtopics?: SubtopicDetail[];
   fundamentalConcepts: { title: string; explanation: string }[];
+  comparativeTables?: { title: string; headers: string[]; rows: string[][] }[];
   detailedSections: { title: string; content: string; codeOrFormula?: string }[];
   practicalExamples: { title: string; scenario: string; solution: string }[];
   keyMemorizationPoints: string[];
   summaryBulletPoints: string[];
   commonMistakes: { mistake: string; correction: string }[];
   reviewQuestions: { question: string; answer: string }[];
+  solvedExercises?: SolvedExercise[];
+  keywords?: string[];
+}
+
+export interface Flashcard {
+  id: string;
+  topicId: TopicId;
+  subtopic: string;
+  front: string;
+  back: string;
+  hint?: string;
+  difficulty: Difficulty;
 }
 
 export interface StudyPlan {
